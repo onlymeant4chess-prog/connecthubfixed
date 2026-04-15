@@ -1,0 +1,106 @@
+============================================================
+  ConnectHub — SETUP INSTRUCTIONS (READ THIS FIRST!)
+============================================================
+
+WHY THIS FIX WAS NEEDED:
+  The old version saved all data in "localStorage" which only
+  exists on ONE browser on ONE device. So when your friend on
+  a different device tried to find your account, it simply
+  didn't exist for them. This is why you always got
+  "No user identified".
+
+  The fix uses Firebase (a free Google database) so ALL users
+  share the same data — friend requests now work across ANY
+  device and ANY browser.
+
+============================================================
+  HOW TO SET UP YOUR FREE FIREBASE DATABASE (5 minutes)
+============================================================
+
+STEP 1: Go to https://console.firebase.google.com
+        (Sign in with any Google account)
+
+STEP 2: Click "Add project"
+        - Enter project name: connecthub  (or anything you like)
+        - Disable Google Analytics (toggle it off)
+        - Click "Create project"
+        - Wait ~30 seconds, then click "Continue"
+
+STEP 3: Set up the Realtime Database
+        - In the left sidebar, click "Build" → "Realtime Database"
+        - Click "Create Database"
+        - Choose a location (any one is fine)
+        - Select "Start in test mode" → Click "Enable"
+
+STEP 4: Get your app credentials
+        - Click the ⚙️ gear icon (top left, next to "Project Overview")
+        - Click "Project settings"
+        - Scroll down to "Your apps" section
+        - Click the </> (Web) button
+        - Enter App nickname: connecthub-web
+        - Do NOT check Firebase Hosting
+        - Click "Register app"
+        - You will see a "firebaseConfig" block like this:
+
+            const firebaseConfig = {
+              apiKey: "AIzaSy...",
+              authDomain: "your-project.firebaseapp.com",
+              databaseURL: "https://your-project-default-rtdb.firebaseio.com",
+              projectId: "your-project",
+              storageBucket: "your-project.appspot.com",
+              messagingSenderId: "123456789",
+              appId: "1:123456789:web:abcdef"
+            };
+
+        - Copy ALL of these values
+
+STEP 5: Open app.js in a text editor (Notepad, VS Code, etc.)
+        - Find the section at the top labeled "FIREBASE CONFIG"
+          (around line 12)
+        - Replace the placeholder firebaseConfig values with
+          YOUR values from Step 4
+        - Save the file
+
+STEP 6: Open index.html in your browser
+        - Everything should now work!
+        - Friend requests will now work between different
+          devices and browsers
+
+============================================================
+  RUNNING THE APP (LOCAL)
+============================================================
+
+  Option A — Simple (works for most cases):
+    Just open index.html in Chrome or Firefox directly.
+
+  Option B — If you see errors about "CORS" or "module":
+    You need a local server. The easiest way:
+    1. Install Node.js from https://nodejs.org
+    2. Open terminal in the connecthub folder
+    3. Run: npx serve .
+    4. Open http://localhost:3000 in your browser
+
+============================================================
+  DEPLOYING TO THE WEB (so your friend can access it)
+============================================================
+
+  Option A — GitHub Pages (free, what you were using before):
+    1. Go to https://github.com and create/use your repo
+    2. Upload all 3 files (index.html, app.js, style.css)
+    3. Go to Settings → Pages → Deploy from main branch
+    4. Your site will be at:
+       https://yourusername.github.io/yourrepo/
+
+  Option B — Firebase Hosting (also free, very fast):
+    1. In the Firebase console, click "Hosting"
+    2. Follow the setup wizard
+
+============================================================
+  FILE SUMMARY
+============================================================
+
+  index.html  — The main page (updated: script is now "module")
+  app.js      — The main logic (FIXED: uses Firebase database)
+  style.css   — All the styling (unchanged)
+
+============================================================

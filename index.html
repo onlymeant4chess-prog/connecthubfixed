@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ConnectHub — Connect, Share, Belong</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-screen">
+<div class="auth-brand">
+<div class="brand-icon">⬡</div>
+<h1>ConnectHub</h1>
+<p class="brand-tagline">Your world, connected.</p>
+</div>
+
+<div class="auth-card">
+
+<div class="auth-tabs">
+<button class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+<button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+</div>
+
+<div id="signinForm" class="auth-form">
+<div class="form-group">
+<input type="text" id="loginIdentifier" placeholder="Email, Phone, or User ID"/>
+</div>
+
+<div class="form-group">
+<input type="password" id="loginPassword" placeholder="Password"/>
+</div>
+
+<div id="loginError" class="auth-error hidden"></div>
+
+<button class="btn-primary full-width" onclick="handleLogin()">
+Sign In
+</button>
+
+<p class="auth-switch">
+Don't have an account?
+<a href="#" onclick="switchAuthTab('signup')">Create one</a>
+</p>
+
+</div>
+
+<div id="signupForm" class="auth-form hidden">
+
+<div class="form-row">
+<input type="text" id="regFirstName" placeholder="First Name"/>
+<input type="text" id="regLastName" placeholder="Last Name"/>
+</div>
+
+<div class="form-group">
+<input type="email" id="regEmail" placeholder="Email"/>
+</div>
+
+<div class="form-group">
+<input type="tel" id="regPhone" placeholder="Phone (optional)"/>
+</div>
+
+<div class="form-group">
+<input type="text" id="regUsername" placeholder="Username"/>
+</div>
+
+<div class="form-group">
+<input type="password" id="regPassword" placeholder="Password"/>
+</div>
+
+<div id="signupError" class="auth-error hidden"></div>
+
+<button class="btn-primary full-width" onclick="handleSignup()">
+Create Account
+</button>
+
+<p class="auth-switch">
+Already a member?
+<a href="#" onclick="switchAuthTab('signin')">Sign in</a>
+</p>
+
+</div>
+</div>
+</div>
+
+
+<div id="mainApp" class="main-app hidden">
+
+<header class="topbar">
+
+<button class="topbar-btn" onclick="toggleSidebar()">☰</button>
+
+<div class="topbar-brand">
+⬡ ConnectHub
+</div>
+
+<div class="topbar-actions">
+
+<button class="topbar-btn" onclick="showSearchModal()">🔍</button>
+
+<button class="topbar-btn" onclick="showSection('friends',null)">
+👥
+</button>
+
+<div class="avatar-sm" id="topbarAvatar">A</div>
+
+</div>
+
+</header>
+
+
+<main class="content-area">
+
+<section id="sectionFeed">
+
+<div class="post-composer">
+
+<div class="composer-top">
+
+<div class="avatar-md" id="composerAvatar">A</div>
+
+<input id="postInput"
+placeholder="What's on your mind?"
+/>
+
+</div>
+
+<button class="btn-primary" onclick="createPost()">
+Post
+</button>
+
+</div>
+
+<div id="postsContainer"></div>
+
+</section>
+
+
+<section id="sectionFriends" class="hidden">
+
+<input
+id="addFriendInput"
+placeholder="enter username or user id"
+/>
+
+<button onclick="sendFriendRequest()">
+Send Request
+</button>
+
+<div id="incomingRequests"></div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<div id="toast" class="toast hidden"></div>
+
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
